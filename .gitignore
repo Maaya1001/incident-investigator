@@ -1,0 +1,17 @@
+# Secrets. Only .env.example, with names and no values, is committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# This computer only
+.claude/settings.local.json
+.claude/worktrees/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/

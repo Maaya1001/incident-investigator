@@ -1,0 +1,54 @@
+# Way of working
+
+The method follows the one used by [OpsAgent](https://github.com/OFF-rtk/OpsAgent), rewritten for this project. Agents
+do the work between two human decisions: approving the plan and approving each PR.
+
+```
+milestone -> spec -> plan -> [developer approves] -> issues
+issue -> branch -> failing tests -> code -> PR -> [developer tries it, approves, merges] -> check -> close
+```
+
+## Steps
+| # | Step | Result | Skill |
+|---|---|---|---|
+| 1 | Milestone | A goal of about one week and a "done when" list that can be watched. The developer approves it | `sdlc-milestone` |
+| 2 | Spec | `specs/<NNN-name>/spec.md`: what and why, no technology. Self-checked with at most 12 questions | `sdlc-milestone` |
+| 3 | Plan | `plan.md`: design, drawing, decisions, issue texts. **The developer's approval is the green light** | `sdlc-plan` |
+| 4 | Issues | One reviewable change each, with testable criteria | `sdlc-plan` |
+| 5 | Start | One new session takes one issue | `sdlc-start` |
+| 6 | Build | Tests first, then code, then a draft PR | `sdlc-run` |
+| 7 | Review | The developer tries it, comments, approves and merges | `sdlc-fix` |
+| 8 | Check after merging | The developer confirms it works and closes the issue | `sdlc-verify` |
+
+`sdlc-ask` puts blocking questions on the issue. `sdlc-sync` reports what waits on whom.
+
+## Board
+One GitHub Project holds every issue.
+
+| Status | Meaning | Who acts next |
+|---|---|---|
+| Todo | Written, not started | agent |
+| In progress | A session is working on it | agent |
+| Needs input | A question waits on the issue (label `needs-input`) | developer |
+| Testing | Draft PR open, checks running | agent |
+| QA | PR ready for review | developer |
+| Production verification | Merged, not yet confirmed | developer |
+| Done | Confirmed, issue closed | - |
+
+An answer or "changes requested" sends the card back to In progress.
+
+## Rules for issues and PRs
+- One issue, one branch (`<number>-<short-name>`), one PR, one session. At most 2 issue sessions at once.
+- Product code must be reviewable in about 30 minutes, or the issue is split. Setup and docs may stay whole.
+- A PR says `Part of #<id>`. It never uses close, fix or resolve right before an issue number, in the PR or in a commit:
+  GitHub would close the issue before the developer has checked it.
+- Labels: `type:feature|fix|chore|docs|eval` and `area:<part>`.
+
+## Who does what on GitHub
+- **Agents**: push feature branches, open PRs, write issues and comments, move cards.
+- **Developer**: approves, merges, changes settings, checks after merging, closes issues.
+- GitHub does not let a PR's author approve it, so agents need their own account (D-008).
+
+## Not built yet
+The GitHub repository, the board, its automation and the agents' own account do not exist yet. Until they do, work is
+committed locally and the board steps are skipped, and each session says so.
