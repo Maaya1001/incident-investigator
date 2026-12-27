@@ -8,7 +8,7 @@ description: Takes one issue from Todo to In progress in a new session. Use when
 Read `.claude/sdlc.md` and `.claude/constitution.md` first; they win over this file.
 
 **Stop and say why, before changing anything, if:**
-- the milestone's plan does not say `approved by the developer`;
+- the milestone's plan is not on `main` (merging it is the approval, D-010);
 - an issue it depends on is not merged;
 - the card is not in Todo, or a branch or PR for it already exists;
 - `gh auth status` does not show the account the agents should use (D-008).
