@@ -1,7 +1,7 @@
 # Roadmap
 
-**Status**: draft. It approves nothing: the developer approves each milestone separately. It changes the design's build
-order as D-009 proposes.
+**Status**: draft. It approves nothing: the developer approves each milestone by merging its plan. It changes the
+design's build order (D-009).
 
 | # | Milestone | What you can watch at the end |
 |---|---|---|

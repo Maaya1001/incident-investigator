@@ -1,6 +1,6 @@
 ---
 name: sdlc-plan
-description: Turns a milestone's spec into a design, decisions, a drawing and issue texts for the developer to approve, then creates the issues. Use when a spec is ready or the developer asks for a plan.
+description: Turns a milestone's spec into a design, decisions, a drawing and issue texts in a PR for the developer to approve, and creates the issues after the merge. Use when a spec is ready or the developer asks for a plan.
 ---
 
 # Plan a milestone
@@ -15,8 +15,7 @@ Read `.claude/sdlc.md` and `.claude/constitution.md` first; they win over this f
 5. Write every issue's full text: what, why, testable criteria with at least one "must not", what to check after merging,
    and labels. Two issues that can run together must not change the same files.
 6. Check that every requirement has an issue.
-7. **Stop.** Explain the plan in plain words and ask one question: do they approve it? A paid service or a new account is
-   a separate question.
-8. After the yes, set `**Status**: approved by the developer, <date>`, mark its decisions Accepted, and commit.
-9. Create the milestone, its issues in Todo, and write their numbers into the plan. No GitHub repository yet: say so, and
-   keep the issue texts in the plan.
+7. Create the milestone and its first issue, "Record the spec and plan". Open the PR as in `sdlc-run`, steps 6 to 9, and
+   explain the plan in plain words. **Stop**: merging it is the approval (D-010). A paid service or a new account is a
+   separate question.
+8. After the merge, create the other issues in Todo and write their numbers into the plan with the next PR.

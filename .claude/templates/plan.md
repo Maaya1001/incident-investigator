@@ -1,9 +1,7 @@
 # Plan: [milestone]
 
-**Status**: draft
+**Status**: approved when the developer merges the PR that brings it to `main` (D-010)
 **Spec**: `spec.md` | **Date**: [date]
-
-Only the developer's yes changes the status line to `approved by the developer, <date>`.
 
 ## In short
 [What will be built, in plain words]

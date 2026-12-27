@@ -1,19 +1,19 @@
 # Way of working
 
 The method follows the one used by [OpsAgent](https://github.com/OFF-rtk/OpsAgent), rewritten for this project. Agents
-do the work between two human decisions: approving the plan and approving each PR.
+do everything up to an open PR. The developer reviews and merges each one, the plan's PR included (D-010).
 
 ```
-milestone -> spec -> plan -> [developer approves] -> issues
+milestone -> spec -> plan -> PR -> [developer reviews, merges] -> issues
 issue -> branch -> failing tests -> code -> PR -> [developer tries it, approves, merges] -> check -> close
 ```
 
 ## Steps
 | # | Step | Result | Skill |
 |---|---|---|---|
-| 1 | Milestone | A goal of about one week and a "done when" list that can be watched. The developer approves it | `sdlc-milestone` |
+| 1 | Milestone | A goal of about one week and a "done when" list that can be watched | `sdlc-milestone` |
 | 2 | Spec | `specs/<NNN-name>/spec.md`: what and why, no technology. Self-checked with at most 12 questions | `sdlc-milestone` |
-| 3 | Plan | `plan.md`: design, drawing, decisions, issue texts. **The developer's approval is the green light** | `sdlc-plan` |
+| 3 | Plan | `plan.md`: design, drawing, decisions, issue texts. Opened as a PR with the spec. **Merging it is the green light** (D-010) | `sdlc-plan` |
 | 4 | Issues | One reviewable change each, with testable criteria | `sdlc-plan` |
 | 5 | Start | One new session takes one issue | `sdlc-start` |
 | 6 | Build | Tests first, then code, then a draft PR | `sdlc-run` |
@@ -50,5 +50,5 @@ An answer or "changes requested" sends the card back to In progress.
 - GitHub does not let a PR's author approve it, so agents need their own account (D-008).
 
 ## Not built yet
-The GitHub repository, the board, its automation and the agents' own account do not exist yet. Until they do, work is
-committed locally and the board steps are skipped, and each session says so.
+The board, its automation, the agents' own account and the protection of `main` do not exist yet. Until they do, the
+board steps are skipped, and each session says so.

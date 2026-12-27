@@ -3,7 +3,7 @@
 When a service breaks at night, this agent finds the cause, applies a safe temporary fix, checks that it worked, and
 leaves a permanent fix ready for a person to approve in the morning.
 
-**Status**: being designed. There is no product code yet.
+**Status**: being designed. There is no product code yet. Next: [a thin working version](specs/001-thin-version/plan.md).
 
 - [Design](docs/architecture/system-design.md)
 - [Roadmap](specs/roadmap.md)
