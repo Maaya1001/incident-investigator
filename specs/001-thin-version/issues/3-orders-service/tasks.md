@@ -14,16 +14,16 @@ No existing product code changes. CI has two jobs, for the working method and fo
 - [x] T6 A customer survives a shop that fails or does not answer, in `shop/tests/test_customers.py`
 
 ## Code
-- [ ] T7 The switch and its command in `shop/switch.py` (makes T5 pass)
-- [ ] T8 The orders service in `shop/orders.py` (makes T1 to T4 pass)
-- [ ] T9 The test customers in `shop/customers.py` (makes T6 pass)
-- [ ] T10 `shop/Dockerfile` and the start of `compose.yaml`
-- [ ] T11 CI jobs for tests, style and types in `.github/workflows/ci.yml`
+- [x] T7 The switch and its command in `shop/switch.py` (makes T5 pass)
+- [x] T8 The orders service in `shop/orders.py` (makes T1 to T4 pass)
+- [x] T9 The test customers in `shop/customers.py` (makes T6 pass)
+- [x] T10 `shop/Dockerfile` and the start of `compose.yaml`
+- [x] T11 CI jobs for tests, style and types in `.github/workflows/ci.yml`
 
 ## Checks
-- [ ] T12 Each new CI check fails on a planted mistake
-- [ ] T13 Started in Docker, broken and repaired without a restart
-- [ ] T14 Every check in CI, on the last commit
+- [x] T12 Each new CI check fails on a planted mistake
+- [x] T13 Started in Docker, broken and repaired without a restart
+- [ ] T14 Every check in CI, on the last commit (results are in the PR)
 
 ## Coverage
 | Criterion | Test | Code |

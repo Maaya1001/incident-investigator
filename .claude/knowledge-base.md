@@ -1,6 +1,6 @@
 # Knowledge base
 
-Last updated: 2026-12-27. No product code exists yet.
+Last updated: 2026-12-29. Of the product, only the demo shop's orders service exists.
 
 ## What it is
 An agent for software teams. When a service breaks at night, it finds the cause, applies a safe temporary fix, checks
@@ -42,6 +42,9 @@ that it worked, and leaves a permanent fix ready for a person to approve in the 
 | Design | `docs/architecture/system-design.md` |
 | Milestone order | `specs/roadmap.md` |
 | Specs, plans and tasks | `specs/<NNN-name>/` |
+| Demo shop: orders service, test customers, break command | `shop/` |
+| What runs in Docker | `compose.yaml` |
+| Python packages and tool settings | `pyproject.toml`, `uv.lock` |
 | Templates | `.claude/templates/` |
 | Skills | `.claude/skills/sdlc-*/` |
 | Guard and its tests | `.claude/hooks/` |
