@@ -42,13 +42,17 @@ A decision is never edited to say the opposite: add a new one that replaces it.
 - **Why**: it is a portfolio piece, and GitHub's free plan protects branches only in public repositories.
 - **Where**: https://github.com/Maaya1001/incident-investigator
 
-## D-008: A separate GitHub account for the agents
-- **Status**: Proposed.
-- **Why**: GitHub does not let someone approve their own PR. With a second account opening PRs, the developer's approval
-  can be required.
-- **Needs**: the developer creates the account and signs it in; agents never handle its password.
-- **Until then**: agents open PRs with the developer's account. The developer reviews and merges, but GitHub cannot
-  require an approval, because it does not count one from the PR's own author.
+## D-008: Agents work on GitHub as a GitHub App
+- **Status**: Accepted by the developer on 2026-12-29.
+- **Decision**: a private GitHub App, installed on this repository only, pushes branches and opens PRs for the agents.
+  They go through `.claude/tools/as_agent.py`, which runs one `git` or `gh` command as the App.
+- **Why**: GitHub does not let someone approve their own PR. With PRs opened by the App, the developer's approval counts
+  and can be required. The App has no password, its working keys last one hour, and it reaches no other repository.
+- **Needs**: the developer creates the App and keeps its private key in `~/.incident-investigator/`, outside the
+  repository. Agents never open or print that file. The App gets no right to change repository settings.
+- **Rejected**: a second personal account, which means another email, password and sign-in to look after.
+- **Known limit**: an App cannot use a project board owned by a personal account. Moving cards needs another way, to be
+  decided with the board.
 
 ## D-009: A thin working version before the AI
 - **Status**: Accepted when milestone 1's plan is merged. Changes the build order in the design.
