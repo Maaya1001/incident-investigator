@@ -16,10 +16,10 @@ Every later change follows the same path, and the developer approves each one.
 | # | Issue | Depends on | State |
 |---|---|---|---|
 | 1 | Rules, skills, guard, templates and design in the repository | - | done, on `main` |
-| 2 | GitHub repository, protected `main`, agents' account, board | 1, D-007, D-008 | repository done; the rest waits for the developer |
+| 2 | GitHub repository, protected `main`, agents' GitHub App, board | 1, D-007, D-008 | repository done; the rest waits for the developer |
 | 3 | Board automation: an answer, a request for changes or a merge moves the card | 2 | not started |
 | 4 | Trial run with one small issue | 3 | not started |
 
 ## Only the developer can do
-- Create the agents' GitHub account and sign it in.
+- Create the agents' GitHub App, install it on this repository and keep its private key (D-008).
 - Protect `main` and make the checks required.

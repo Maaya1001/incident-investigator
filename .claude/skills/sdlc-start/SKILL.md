@@ -11,7 +11,7 @@ Read `.claude/sdlc.md` and `.claude/constitution.md` first; they win over this f
 - the milestone's plan is not on `main` (merging it is the approval, D-010);
 - an issue it depends on is not merged;
 - the card is not in Todo, or a branch or PR for it already exists;
-- `gh auth status` does not show the account the agents should use (D-008).
+- `python -I .claude/tools/as_agent.py --check` does not show the App signed in (D-008).
 
 Then:
 1. Read the issue with all its comments, the spec and the plan.

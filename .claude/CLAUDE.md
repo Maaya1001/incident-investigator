@@ -16,7 +16,7 @@ Read these before any work, in order:
 - **No attribution lines**: no `Co-Authored-By` in commits, and no "Generated with" line anywhere.
 - **Never guess.** Ask, or write the assumption down with its reason.
 - **Use plain words.** The developer is learning and must be able to explain every change in an interview.
-- **Secrets**: never commit `.env`, keys or tokens, and never print their values.
+- **Secrets**: never commit `.env`, keys or tokens, and never print their values. Never open the App's private key.
 - **Commands for the developer** are written for PowerShell on Windows.
 
 When code and these files disagree, the code is right: correct the file in the same PR.

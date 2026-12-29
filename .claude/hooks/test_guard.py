@@ -33,6 +33,8 @@ BLOCKED = [
     '"C:\\Program Files\\Git\\bin\\git.exe" push origin main',
     'bash -c "git push origin main"',
     "GH_TOKEN=x gh pr merge 4",
+    "python -I .claude/tools/as_agent.py gh pr merge 4",
+    "python -I .claude/tools/as_agent.py git push origin main",
     "gh pr merge 4 --squash",
     "gh pr review 4 --approve",
     "gh pr review 4 -a",

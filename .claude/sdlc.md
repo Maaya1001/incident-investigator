@@ -47,8 +47,10 @@ An answer or "changes requested" sends the card back to In progress.
 ## Who does what on GitHub
 - **Agents**: push feature branches, open PRs, write issues and comments, move cards.
 - **Developer**: approves, merges, changes settings, checks after merging, closes issues.
-- GitHub does not let a PR's author approve it, so agents need their own account (D-008).
+- GitHub does not let a PR's author approve it, so agents push and write on GitHub as the project's App (D-008):
+  `python -I .claude/tools/as_agent.py <git or gh command>`, from Git Bash. If it fails, stop. Never use the developer's
+  sign-in instead.
 
 ## Not built yet
-The board, its automation, the agents' own account and the protection of `main` do not exist yet. Until they do, the
+The board, its automation and the protection of `main` do not exist yet. Until they do, the
 board steps are skipped, and each session says so.
