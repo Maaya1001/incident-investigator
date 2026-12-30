@@ -93,7 +93,7 @@ The agent is one FastAPI app with a background worker. Everything else is either
 | --- | --- | --- |
 | Demo services: orders, payments, inventory | 3 FastAPI containers | The shop being watched. Each exposes /metrics, writes JSON logs and reads a feature-flag and config file. |
 | Chaos script | Python CLI | Breaks the shop on purpose (bad deploy, slow query, memory leak, wrong config, dead dependency) and records the true cause for scoring. |
-| Prometheus + Alertmanager | 2 containers | Scrapes metrics every 15 s, evaluates alert rules, sends a webhook to the agent. |
+| Prometheus + Alertmanager | 2 containers | Scrapes metrics every 5 s, evaluates alert rules, sends a webhook to the agent. |
 | Loki + Grafana | 2 containers | Stores and searches logs; Grafana shows the dashboards for the demo video. |
 | Webhook receiver | Agent API, FastAPI | Checks the webhook secret, removes duplicate alerts, creates or updates an incident, puts a job on the queue. Replies in under 1 s. |
 | Worker | Agent background process | Takes jobs off the queue and runs the right step for the incident’s current state. |

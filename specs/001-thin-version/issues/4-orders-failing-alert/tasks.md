@@ -3,25 +3,25 @@
 Tests come first, and each is seen to fail before its code is written.
 
 ## How the code behaves today
-No existing product code changes. The shop already counts orders by result at `/metrics` (`shop/orders.py:43`), and
+No existing product code changes. The shop already counts orders by result at `/metrics` (`shop/orders.py:40`), and
 `compose.yaml` starts the shop only.
 
 ## Tests
-- [ ] T1 More than 5% failed orders for 1 minute raises the alert, and a repaired shop clears it, in `monitoring/tests/rules.test.yml`
-- [ ] T2 A short burst, 4% failures, a healthy shop and a shop without orders raise nothing, in `monitoring/tests/rules.test.yml`
-- [ ] T3 The alert carries the secret, in `monitoring/tests/test_alerts.py`
-- [ ] T4 The alert is repeated while the failure lasts, in `monitoring/tests/test_alerts.py`
-- [ ] T5 Prometheus and Alertmanager accept their settings, in `monitoring/tests/test_alerts.py`
+- [x] T1 More than 5% failed orders for 1 minute raises the alert, and a repaired shop clears it, in `monitoring/tests/rules.test.yml`
+- [x] T2 A short burst, 4% failures, a healthy shop and a shop without orders raise nothing, in `monitoring/tests/rules.test.yml`
+- [x] T3 The alert carries the secret, in `monitoring/tests/test_alerts.py`
+- [x] T4 The alert is repeated while the failure lasts, in `monitoring/tests/test_alerts.py`
+- [x] T5 Prometheus and Alertmanager accept their settings, in `monitoring/tests/test_alerts.py`
 
 ## Code
-- [ ] T6 The rule `OrdersFailing` in `monitoring/rules.yml` (makes T1 pass)
-- [ ] T7 The secret and the repeat in `monitoring/alertmanager.yml` (makes T3 and T4 pass)
-- [ ] T8 Both containers and the secret in `compose.yaml`, and `.env.example`
-- [ ] T9 CI job `Alert tests` in `.github/workflows/ci.yml`
+- [x] T6 The rule `OrdersFailing` in `monitoring/rules.yml` (makes T1 pass)
+- [x] T7 The secret and the repeat in `monitoring/alertmanager.yml` (makes T3 and T4 pass)
+- [x] T8 Both containers and the secret in `compose.yaml`, and `.env.example`
+- [x] T9 CI job `Alert tests` in `.github/workflows/ci.yml`
 
 ## Checks
-- [ ] T10 Each test fails when the setting it guards is spoiled
-- [ ] T11 Shop broken in Docker: alert on Prometheus's page within 2 minutes, and gone after the repair
+- [x] T10 Each test fails when the setting it guards is spoiled
+- [x] T11 Shop broken in Docker: alert on Prometheus's page within 2 minutes, and gone after the repair
 - [ ] T12 Every check in CI, on the last commit (results are in the PR)
 
 ## Coverage
