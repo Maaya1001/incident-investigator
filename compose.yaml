@@ -1,0 +1,33 @@
+# Starts the demo shop. The monitoring and the agent join in later issues.
+name: incident-investigator
+
+x-shop: &shop
+  image: incident-investigator-shop
+  build:
+    context: .
+    dockerfile: shop/Dockerfile
+  init: true # passes on Docker's stop signal, so that stopping is quick
+
+services:
+  orders:
+    <<: *shop
+    ports:
+      - "127.0.0.1:8000:8000" # this computer only
+    volumes:
+      - switches:/switches
+    healthcheck: # ready once the numbers page answers
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/metrics', timeout=2)"]
+      start_period: 30s
+      start_interval: 1s
+
+  customers:
+    <<: *shop
+    command: ["python", "-m", "shop.customers"]
+    environment:
+      ORDERS_URL: http://orders:8000/orders
+    depends_on: # otherwise the first orders fail in a healthy shop
+      orders:
+        condition: service_healthy
+
+volumes:
+  switches: # holds the new_checkout switch
