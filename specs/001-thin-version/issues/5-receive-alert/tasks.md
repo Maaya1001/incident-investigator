@@ -15,14 +15,14 @@ All in `agent/tests/test_receiver.py`, against a real PostgreSQL that `agent/tes
 - [x] T6 With the database down the answer is an error
 
 ## Code
-- [ ] T7 The tables in `agent/database/001_incidents.sql` (makes T1 to T4 pass)
-- [ ] T8 Saving alerts in `agent/incidents.py` (makes T1 to T4 pass)
-- [ ] T9 The receiver in `agent/receiver.py` (makes T5 and T6 pass)
-- [ ] T10 `agent/Dockerfile`, and the receiver and database in `compose.yaml`
+- [x] T7 The tables in `agent/database/001_incidents.sql` (makes T1 to T4 pass)
+- [x] T8 Saving alerts in `agent/incidents.py` (makes T1 to T4 pass)
+- [x] T9 The receiver in `agent/receiver.py` (makes T5 and T6 pass)
+- [x] T10 `agent/Dockerfile`, and the receiver and database in `compose.yaml`
 - [x] T11 Test, style and type checks cover `agent/`
 
 ## Checks
-- [ ] T12 In Docker: a prepared alert sent twice gives one incident; with the database stopped the answer is an error
+- [x] T12 In Docker: a prepared alert sent twice gives one incident; with the database stopped the answer is an error
 - [ ] T13 Every check in CI, on the last commit (results are in the PR)
 
 ## Coverage
