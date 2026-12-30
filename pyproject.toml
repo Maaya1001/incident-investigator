@@ -6,6 +6,7 @@ requires-python = "==3.13.*"
 dependencies = [
     "fastapi>=0.170.3",
     "prometheus-client>=0.27.0",
+    "psycopg[binary]>=3.3.11",
     "uvicorn>=0.58.0",
 ]
 
@@ -13,7 +14,7 @@ dependencies = [
 package = false
 
 [tool.pytest]
-testpaths = ["shop"]
+testpaths = ["shop", "agent"]
 pythonpath = ["."]
 addopts = ["--import-mode=importlib"]
 
@@ -26,7 +27,7 @@ extend-exclude = [".claude"]
 extend-select = ["I", "B", "UP"]
 
 [tool.pyright]
-include = ["shop"]
+include = ["shop", "agent"]
 venvPath = "."
 venv = ".venv"
 

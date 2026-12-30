@@ -1,0 +1,1 @@
+-- What the receiver saves. Later issues add their own tables and columns in new files.
