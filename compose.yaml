@@ -1,4 +1,4 @@
-# Starts the demo shop. The monitoring and the agent join in later issues.
+# Starts the demo shop and the agent's receiver with its database. The monitoring and the worker join in later issues.
 name: incident-investigator
 
 x-shop: &shop
@@ -29,5 +29,50 @@ services:
       orders:
         condition: service_healthy
 
+  receiver: # takes alerts and saves them as incidents
+    image: incident-investigator-agent
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment: # the PostgreSQL client reads these names by itself
+      PGHOST: database
+      PGUSER: agent
+      PGDATABASE: agent
+    secrets:
+      - alert_secret
+      - database_password
+    healthcheck: # ready once it accepts connections
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8001), timeout=2)"]
+      start_period: 30s
+      start_interval: 1s
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database: # no port: only the containers here can reach it
+    image: postgres:18.7-trixie@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    volumes:
+      - incidents:/var/lib/postgresql
+      - ./agent/database:/docker-entrypoint-initdb.d:ro # these scripts run once, when the volume is new
+    secrets:
+      - database_password
+    healthcheck: # over the network, because during its first setup it answers only inside the container
+      test: ["CMD", "pg_isready", "--host=localhost", "--username=agent"]
+      start_period: 60s
+      start_interval: 1s
+
 volumes:
   switches: # holds the new_checkout switch
+  incidents: # holds the agent's database
+
+secrets:
+  alert_secret: # containers read it from /run/secrets/alert_secret
+    environment: ALERT_SECRET # from .env, which git ignores
+  database_password:
+    environment: DATABASE_PASSWORD

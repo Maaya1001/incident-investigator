@@ -1,0 +1,22 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"OrdersFailing\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "agent",
+  "groupLabels": { "alertname": "OrdersFailing" },
+  "commonLabels": { "alertname": "OrdersFailing" },
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": { "alertname": "OrdersFailing" },
+      "annotations": { "summary": "A prepared alert, for trying the receiver" },
+      "startsAt": "2026-12-30T09:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus:9090/graph",
+      "fingerprint": "5f0c1a2b3d4e6f70"
+    }
+  ]
+}
