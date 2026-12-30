@@ -1,0 +1,15 @@
+# When Prometheus raises an alert.
+groups:
+  - name: orders
+    rules:
+      - alert: OrdersFailing
+        # The share of failed orders in the last 20 seconds. Without any orders there is no share, and no alert.
+        expr: >-
+          sum(rate(shop_orders_total{result="failed"}[20s]))
+          / sum(rate(shop_orders_total[20s]))
+          > 0.05
+        for: 1m # a short burst raises nothing
+        labels:
+          service: orders
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of orders are failing"

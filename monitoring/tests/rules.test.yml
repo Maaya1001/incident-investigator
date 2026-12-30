@@ -1,0 +1,105 @@
+# Tests of ../rules.yml. Prometheus's own tester plays these made-up numbers and looks at the alert.
+# The customers place about 10 orders in 5 seconds. "0+10x24" means: start at 0, then add 10, 24 times.
+rule_files:
+  - rules.yml
+
+evaluation_interval: 5s
+
+tests:
+  - name: a healthy shop raises nothing
+    interval: 5s
+    input_series:
+      - series: shop_orders_total{result="succeeded"}
+        values: 0+10x60
+      - series: shop_orders_total{result="failed"}
+        values: 0+0x60
+    promql_expr_test:
+      - expr: count_over_time(ALERTS{alertname="OrdersFailing"}[5m])
+        eval_time: 5m
+        exp_samples: []
+
+  - name: a broken shop raises the alert after a minute, and a repaired one clears it
+    interval: 5s
+    input_series: # broken from 1m to 4m
+      - series: shop_orders_total{result="succeeded"}
+        values: 0+10x12 122+2x35 202+10x24
+      - series: shop_orders_total{result="failed"}
+        values: 0+0x12 8+8x35 296+0x24
+    alert_rule_test:
+      - eval_time: 1m55s # not yet a minute
+        alertname: OrdersFailing
+        exp_alerts: []
+      - eval_time: 2m15s
+        alertname: OrdersFailing
+        exp_alerts:
+          - exp_labels:
+              service: orders
+            exp_annotations:
+              summary: 80% of orders are failing
+      - eval_time: 4m # still failing
+        alertname: OrdersFailing
+        exp_alerts:
+          - exp_labels:
+              service: orders
+            exp_annotations:
+              summary: 80% of orders are failing
+      - eval_time: 4m30s
+        alertname: OrdersFailing
+        exp_alerts: []
+
+  - name: a burst of 30 seconds raises nothing
+    interval: 5s
+    input_series: # broken from 1m to 1m30s
+      - series: shop_orders_total{result="succeeded"}
+        values: 0+10x12 122+2x5 142+10x40
+      - series: shop_orders_total{result="failed"}
+        values: 0+0x12 8+8x5 48+0x40
+    promql_expr_test:
+      - expr: count_over_time(ALERTS{alertname="OrdersFailing", alertstate="firing"}[5m])
+        eval_time: 5m
+        exp_samples: []
+      - expr: count_over_time(ALERTS{alertname="OrdersFailing", alertstate="pending"}[5m]) > bool 0 # it was noticed
+        eval_time: 5m
+        exp_samples:
+          - labels: '{alertname="OrdersFailing", alertstate="pending", service="orders"}'
+            value: 1
+
+  - name: 4% failed orders raises nothing
+    interval: 5s
+    input_series:
+      - series: shop_orders_total{result="succeeded"}
+        values: 0+96x60
+      - series: shop_orders_total{result="failed"}
+        values: 0+4x60
+    promql_expr_test:
+      - expr: count_over_time(ALERTS{alertname="OrdersFailing"}[5m])
+        eval_time: 5m
+        exp_samples: []
+
+  - name: 6% failed orders raises the alert
+    interval: 5s
+    input_series:
+      - series: shop_orders_total{result="succeeded"}
+        values: 0+94x60
+      - series: shop_orders_total{result="failed"}
+        values: 0+6x60
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: OrdersFailing
+        exp_alerts:
+          - exp_labels:
+              service: orders
+            exp_annotations:
+              summary: 6% of orders are failing
+
+  - name: no orders at all raises nothing
+    interval: 5s
+    input_series:
+      - series: shop_orders_total{result="succeeded"}
+        values: 50+0x60
+      - series: shop_orders_total{result="failed"}
+        values: 50+0x60
+    promql_expr_test:
+      - expr: count_over_time(ALERTS{alertname="OrdersFailing"}[5m])
+        eval_time: 5m
+        exp_samples: []

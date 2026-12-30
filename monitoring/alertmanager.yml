@@ -1,0 +1,14 @@
+# Where Alertmanager sends an alert, and how often.
+route:
+  receiver: agent
+  group_wait: 0s # send at once: there are no other alerts to wait for
+  group_interval: 10s # how often it looks whether something must be sent
+  repeat_interval: 1m # say it again while the failure lasts
+
+receivers:
+  - name: agent
+    webhook_configs:
+      - url: http://receiver:8001/webhooks/alertmanager
+        http_config:
+          authorization: # sent as "Authorization: Bearer <secret>"
+            credentials_file: /run/secrets/alert_secret

@@ -1,0 +1,17 @@
+# Where Prometheus reads numbers, and where it sends alerts.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - rules.yml
+
+scrape_configs:
+  - job_name: orders
+    static_configs:
+      - targets: ["orders:8000"]
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
