@@ -26,7 +26,7 @@ extend-exclude = [".claude"]
 extend-select = ["I", "B", "UP"]
 
 [tool.pyright]
-include = ["shop"]
+include = ["shop", "monitoring"]
 venvPath = "."
 venv = ".venv"
 

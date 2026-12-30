@@ -1,0 +1,29 @@
+# For the tests only: the real monitoring containers and settings, with a stand-in where the agent will be.
+# No ports are opened, so the tests can run while the shop is running.
+name: alert-tests
+
+services:
+  prometheus:
+    extends:
+      file: ../../compose.yaml
+      service: prometheus
+    ports: !reset []
+    volumes:
+      - ./rules.test.yml:/etc/prometheus/rules.test.yml:ro
+
+  alertmanager:
+    extends:
+      file: ../../compose.yaml
+      service: alertmanager
+    ports: !reset []
+
+  receiver:
+    image: python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    init: true
+    command: ["python", "/stand_in_receiver.py"]
+    volumes:
+      - ./stand_in_receiver.py:/stand_in_receiver.py:ro
+
+secrets:
+  alert_secret:
+    environment: ALERT_SECRET # the tests make up a value

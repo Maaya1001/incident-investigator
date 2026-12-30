@@ -1,0 +1,8 @@
+route:
+  receiver: agent
+  group_wait: 0s
+
+receivers:
+  - name: agent
+    webhook_configs:
+      - url: http://receiver:8001/webhooks/alertmanager

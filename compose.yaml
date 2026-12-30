@@ -1,4 +1,4 @@
-# Starts the demo shop. The monitoring and the agent join in later issues.
+# Starts the demo shop and its monitoring. The agent joins in later issues.
 name: incident-investigator
 
 x-shop: &shop
@@ -29,5 +29,26 @@ services:
       orders:
         condition: service_healthy
 
+  prometheus: # reads the shop's numbers and decides when to raise an alert
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
+
+  alertmanager: # sends the alert to the agent, and repeats it
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    secrets:
+      - alert_secret
+
 volumes:
   switches: # holds the new_checkout switch
+
+secrets:
+  alert_secret: # containers read it from /run/secrets/alert_secret
+    environment: ALERT_SECRET # from .env, which git ignores
